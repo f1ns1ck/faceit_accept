@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "FACEIT Match Sound",
+  "description": "Custom match-found sound and notifications for FACEIT queues.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.faceit.com/*",
+    "https://faceit.com/*"
+  ],
+  "action": {
+    "default_title": "FACEIT Match Sound",
+    "default_popup": "ui/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.faceit.com/*",
+        "https://faceit.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "ui/popup.html",
+    "open_in_tab": false
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/offscreen.html"
+      ],
+      "matches": [
+        "https://www.faceit.com/*",
+        "https://faceit.com/*"
+      ]
+    }
+  ]
+}

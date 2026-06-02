@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FACEIT Match Sound</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>FACEIT Sound</h1>
+          <p>Кастомный звук нахождения матча</p>
+        </div>
+        <label class="switch" title="Включить расширение">
+          <input id="enabled" type="checkbox">
+          <span></span>
+        </label>
+      </header>
+
+      <section class="section">
+        <label class="field">
+          <span>Звук</span>
+          <select id="preset">
+            <option value="radar">Radar ping</option>
+            <option value="alarm">Loud alarm</option>
+            <option value="soft">Soft chime</option>
+            <option value="custom">Мой файл</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Свой mp3/wav/ogg</span>
+          <span class="file-row">
+            <button id="pickCustomSound" class="secondary" type="button">Выбрать файл</button>
+            <button id="clearCustomSound" class="ghost" type="button">Сбросить</button>
+          </span>
+          <input id="customSound" class="sr-only" type="file" accept="audio/*">
+        </label>
+        <p id="customName" class="hint">Файл не выбран</p>
+
+        <label class="field">
+          <span>Громкость <b id="volumeValue">85%</b></span>
+          <input id="volume" type="range" min="0" max="100" step="1">
+        </label>
+      </section>
+
+      <section class="section compact">
+        <label class="check">
+          <input id="repeat" type="checkbox">
+          <span>Повторять, пока окно принятия активно</span>
+        </label>
+
+        <label class="field">
+          <span>Пауза повтора, сек</span>
+          <input id="repeatInterval" type="number" min="1" max="20" step="1">
+        </label>
+
+        <label class="check">
+          <input id="notifications" type="checkbox">
+          <span>Показывать уведомление</span>
+        </label>
+
+        <label class="check">
+          <input id="blinkTitle" type="checkbox">
+          <span>Мигать заголовком вкладки</span>
+        </label>
+
+        <label class="check">
+          <input id="muteFaceitAudio" type="checkbox">
+          <span>Глушить аудио FACEIT при срабатывании</span>
+        </label>
+      </section>
+
+      <footer class="footer">
+        <button id="testSound" type="button">Тест звука</button>
+        <span id="status" role="status"></span>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
